@@ -1,0 +1,31 @@
+
+package main;
+
+import vista.VentanaPrincipal;
+import javax.swing.UIManager;
+/**
+ * Clase principal que inicializa el sistema
+ */
+public class S8_Speedfast {
+
+    public static void main(String[] args) {
+        
+                
+        try {
+            for (UIManager.LookAndFeelInfo info :
+                    UIManager.getInstalledLookAndFeels()) {
+
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        java.awt.EventQueue.invokeLater(() -> {
+            new VentanaPrincipal().setVisible(true);
+        });
+    }
+}
